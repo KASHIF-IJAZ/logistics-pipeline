@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: warehouse
+    description: "PostgreSQL warehouse — loaded by Airflow pipeline"
+    schema: warehouse
+    tables:
+      - name: fact_shipments
+        description: "One row per shipment"
+      - name: fact_deliveries
+        description: "One row per delivery attempt"
+      - name: fact_costs
+        description: "One row per shipment cost record"
+      - name: fact_inventory
+        description: "Daily warehouse stock snapshots"
+      - name: dim_warehouses
+        description: "Warehouse locations and properties"
+      - name: dim_vehicles
+        description: "Vehicle fleet and carriers"
+      - name: dim_products
+        description: "Product catalog"
+      - name: dim_routes
+        description: "Routes between warehouses"

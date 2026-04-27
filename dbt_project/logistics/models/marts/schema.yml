@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: mart_delivery_performance
+    description: "Delivery KPIs - gold layer"
+    columns:
+      - name: shipment_id
+        tests:
+          - unique
+          - not_null
+      - name: carrier
+        tests:
+          - not_null
+      - name: delivery_outcome
+        tests:
+          - not_null
+
+  - name: mart_cost_analysis
+    description: "Shipping cost analysis - gold layer"
+    columns:
+      - name: cost_id
+        tests:
+          - unique
+          - not_null
+      - name: total_cost_usd
+        tests:
+          - not_null
+
+  - name: mart_warehouse_kpis
+    description: "Warehouse performance KPIs - gold layer"
+    columns:
+      - name: warehouse_id
+        tests:
+          - unique
+          - not_null
+
+  - name: mart_carrier_performance
+    description: "Carrier performance KPIs - gold layer"
+    columns:
+      - name: carrier
+        tests:
+          - not_null

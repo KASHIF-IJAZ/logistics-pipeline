@@ -1,0 +1,103 @@
+﻿version: 2
+
+models:
+  - name: stg_shipments
+    description: "Cleaned shipments - silver layer"
+    columns:
+      - name: shipment_id
+        tests:
+          - unique
+          - not_null
+      - name: route_id
+        tests:
+          - not_null
+      - name: vehicle_id
+        tests:
+          - not_null
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["delivered","in_transit","pending","delayed","failed","returned"]
+      - name: priority
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["standard","express","overnight"]
+      - name: total_weight_kg
+        tests:
+          - not_null
+      - name: total_value_usd
+        tests:
+          - not_null
+      - name: delivery_outcome
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["on_time","late","in_transit","delayed","failed","returned","pending"]
+
+  - name: stg_deliveries
+    description: "Cleaned delivery attempts - silver layer"
+    columns:
+      - name: delivery_id
+        tests:
+          - unique
+          - not_null
+      - name: shipment_id
+        tests:
+          - not_null
+      - name: status
+        tests:
+          - not_null
+      - name: time_of_day
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["morning","afternoon","evening","night"]
+
+  - name: stg_costs
+    description: "Cleaned shipping costs - silver layer"
+    columns:
+      - name: cost_id
+        tests:
+          - unique
+          - not_null
+      - name: shipment_id
+        tests:
+          - not_null
+      - name: cost_tier
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["low","medium","high","premium"]
+
+  - name: stg_inventory
+    description: "Cleaned inventory snapshots - silver layer"
+    columns:
+      - name: inventory_id
+        tests:
+          - unique
+          - not_null
+      - name: warehouse_id
+        tests:
+          - not_null
+      - name: utilization_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["critical","high","normal","low"]
+
+  - name: stg_warehouses
+    description: "Active warehouses - silver layer"
+    columns:
+      - name: warehouse_id
+        tests:
+          - unique
+          - not_null
+      - name: warehouse_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["distribution_center","fulfillment_center","cross_dock","cold_storage"]

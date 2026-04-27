@@ -1,0 +1,7 @@
+faker==24.0.0
+pandas==2.0.3
+pyarrow==14.0.1
+duckdb==0.10.0
+python-dotenv==1.0.0
+boto3==1.28.0
+psycopg2-binary==2.9.9
