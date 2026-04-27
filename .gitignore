@@ -1,21 +1,29 @@
+# Python
 venv/
 __pycache__/
 *.pyc
+*.pyo
+
+# Secrets
 .env
+
+# Data files
 data/
-.dbt/
+
+# dbt generated
 dbt_project/logistics/target/
 dbt_project/logistics/dbt_packages/
 dbt_project/logistics/.user.yml
 dbt_project/logistics/logs/
+dbt_project/logs/
+
+# Airflow
 airflow/logs/
-*.db
-Thumbs.db
+
+# OS
 .DS_Store
+Thumbs.db
+
+# IDE
 .vscode/
-check_glue.py
-run_crawlers.py
-fix_glue_tables.py
-fix_columns.py
-test_pg.py
-test_upload.py
+.idea/
